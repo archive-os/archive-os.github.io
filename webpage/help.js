@@ -21,6 +21,7 @@ function render(){
   const t=helpContent[language]||helpContent.en;setDocumentLanguage(language);document.title=t.title+' — ArchiveOS';document.querySelector('meta[name="description"]').content=t.intro;
   document.querySelectorAll('[data-help]').forEach(node=>node.textContent=t[node.dataset.help]);
   document.querySelector('[role="tablist"]').setAttribute('aria-label',t.help);
+  const site=translations[language]||translations.en;document.querySelectorAll('[data-i18n]').forEach(node=>{if(site[node.dataset.i18n]!==undefined)node.textContent=site[node.dataset.i18n]});
   fillLanguageSelect(document.getElementById('language'),language);
   document.getElementById('theme').setAttribute('aria-label',t.theme);document.getElementById('menu').setAttribute('aria-label',t.menu);document.getElementById('navigation').setAttribute('aria-label',t.menu);
   const general=document.getElementById('general');general.replaceChildren(heading(t.general_title,t.general_intro));const apps=element('div',null,'grid two');const appIcons=['archive-store.svg','welcome.png','timeshift.png','gaming-center.svg','terminal.svg','touch-keyboard.svg','windows-support.png','about.svg'];t.apps.forEach(([title,text],index)=>{const card=article(title,text);const icon=element('img',null,'app-icon');icon.src='assets/'+appIcons[index];icon.alt='';icon.width=48;icon.height=48;card.prepend(icon);apps.append(card)});general.append(apps);const windowsGuide=element('article',null,'card windows-guide');windowsGuide.append(element('h3',t.windows_help_title),list(t.windows_steps,true),element('p',t.windows_note,'help-callout'));general.append(windowsGuide);
@@ -37,7 +38,7 @@ function closeMenu(){navigation.classList.remove('open');menu.setAttribute('aria
 menu.addEventListener('click',()=>{menu.setAttribute('aria-expanded',String(navigation.classList.toggle('open')))});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});navigation.addEventListener('click',closeMenu);
 async function setLanguage(code,animate){
   const pack=await loadLanguagePack(code);
-  if(code!=='tr'&&code!=='en'){if(pack&&pack.help)helpContent[code]=pack.help;else code='en'}
+  if(code!=='tr'&&code!=='en'){if(pack&&pack.help){helpContent[code]=pack.help;translations[code]={...translations.en,...pack.site}}else code='en'}
   language=code;render();applyPaletteIcons();
   if(animate)animateContent([document.querySelector('.help-heading'),...panelIds.map(id=>document.getElementById(id)).filter(node=>!node.hidden),...tabs]);
 }
