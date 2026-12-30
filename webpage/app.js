@@ -70,6 +70,7 @@ demoModal?.addEventListener('close',()=>demoVideo.pause());
 document.querySelectorAll('dialog').forEach(dialog=>{dialog.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()})});
 
 function renderRelease(){
+  if(typeof renderUsageCount==='function')queueMicrotask(renderUsageCount);
   const t=translations[language];
   const url=archiveosRelease.isoUrl.trim();
   const ready=/^https?:\/\//i.test(url);
@@ -87,6 +88,27 @@ function renderRelease(){
   document.getElementById('iso-sha256').textContent=hashReady?hash.toLowerCase():t.sha_pending;
 }
 document.querySelectorAll('.download-link').forEach(link=>link.addEventListener('click',event=>{if(link.getAttribute('aria-disabled')==='true')event.preventDefault()}));
+
+const counterDownload='https://github.com/archive-os/sayac/releases/download/sayac/indirme.txt';
+const counterTotals='https://raw.githubusercontent.com/archive-os/sayac/main/sayi.json';
+let usageCount=null;
+function countDownload(event){
+  const link=event.currentTarget;
+  if(!/^https?:\/\//i.test(link.getAttribute('href')||''))return;
+  const mark='archiveos_counted_'+archiveosRelease.sha256.slice(0,12);
+  try{if(localStorage.getItem(mark))return;localStorage.setItem(mark,'1')}catch{return}
+  fetch(counterDownload,{mode:'no-cors',cache:'no-store',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{try{localStorage.removeItem(mark)}catch{}});
+}
+document.querySelectorAll('.download-link,#iso-url').forEach(link=>link.addEventListener('click',countDownload));
+function renderUsageCount(){
+  const target=document.getElementById('usage-count');if(!target)return;
+  const pack=translations[language]||{},number=new Intl.NumberFormat(language),parts=[];
+  for(const [key,value] of [['count_downloads',usageCount?.indirme],['count_active',usageCount?.aktif]])
+    if(Number.isSafeInteger(value)&&value>=0)parts.push((pack[key]||translations.en[key]).replace('{n}',number.format(value)));
+  target.textContent=parts.join(' · ');target.hidden=!parts.length;
+  const note=document.getElementById('usage-note');if(note)note.hidden=target.hidden;
+}
+if(document.getElementById('usage-count'))fetch(counterTotals,{credentials:'omit'}).then(r=>r.ok?r.json():null).then(value=>{usageCount=value;renderUsageCount()}).catch(()=>{});
 
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const entranceAnimations=new Set();
