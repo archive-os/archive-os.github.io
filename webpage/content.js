@@ -1,7 +1,7 @@
 // YAYIN AYARLARI — yalnız aşağıdaki iki tırnak içini doldurun. / RELEASE SETTINGS
 const archiveosRelease = {
-  isoUrl: 'https://archive.org/download/archive-os-kde-amd-64-v-2/ArchiveOS-kde-Amd64-V2.iso', // ISO İNDİRME LİNKİNİ BURAYA YAPIŞTIR (https://...)
-  sha256: '540c519484e168a7c9496552815f52d3d2869ad1b8d753563304de1b249963b2'  // AYNI ISO'NUN 64 KARAKTERLİ SHA256 DEĞERİNİ BURAYA YAPIŞTIR
+  isoUrl: 'https://archive.org/download/archive-os-kde-amd-64-v-2/ArchiveOS-kde-Amd64-V2.1.0.iso', // ISO İNDİRME LİNKİNİ BURAYA YAPIŞTIR (https://...)
+  sha256: '59aa378cd9299f8cc74f28b3a662e752e2c98d6ac7be14c6fe8274270a07df93'  // AYNI ISO'NUN 64 KARAKTERLİ SHA256 DEĞERİNİ BURAYA YAPIŞTIR
 };
 
 // Content preserved from https://archive-os.github.io/ on 2026-10-06.
@@ -16,6 +16,14 @@ const translations = {
         nav_news: "Haberler",
         news_title: "ArchiveOS'tan son haberler",
         news_intro: "Yeni sürümler ve v3 geliştirilirken öne çıkanlar. v3 yenilikleri v2 sürümlerinde bulunmaz.",
+        news_8_title: "v2.1.0 ISO'su indirmeye hazır",
+        news_8_text: "ArchiveOS'u artık güncel haliyle kurabilirsiniz. Yeni ISO'da şunlar var:",
+        news_8_a: "ArchiveOS 2.1.0 ve yeni arayüzlü ArchiveOS Store kurulu gelir.",
+        news_8_b: "Kurulum aracı Dango Loader baştan yazıldı: dil, saat dilimi haritası, klavye, disk ve kullanıcı adımları yenilendi.",
+        news_8_c: "KDE Plasma 6.6.7, Linux 7.0.0-56 çekirdeği, Mesa 26.2.4 ekran kartı sürücüleri ve Firefox 162 ile gelir.",
+        news_8_d: "ISO'yu USB belleğe doğrudan yazdığınızda UEFI bilgisayarlarda açılmama sorunu düzeltildi.",
+        news_8_e: "Eski ISO'dan daha küçük: 4,52 GB yerine 4,33 GB.",
+        news_8_how: "ArchiveOS zaten kuruluysa yeniden kurmanız gerekmez, güncellemeyi yapmanız yeterli.",
         news_7_title: "ArchiveOS 2.1.0 yayında",
         news_7_text: "ArchiveOS Store yeni arayüzüne geçti ve v3 sekmesi geldi. v3 çıkınca yükseltmeyi buradan yapacaksınız, dosyalarınız yerinde kalacak. Sistem güncellemesinin yarıda kalması ve Kubuntu duvar kâğıtlarının geri gelmesi de düzeltildi.",
         news_7_how: "v2.0.3 kullanıyorsanız ArchiveOS Store → Güncellemeler bölümünü, daha eski sürümlerde Update Manager'ı açın.",
@@ -55,7 +63,7 @@ const translations = {
         v3_restore_desc: "Btrfs kurulumlarda her sistem güncellemesinden önce geri yükleme noktası alınır. Sorun çıkarsa Recovery'den geri dönebilirsiniz.",
         v3_shot_menu: "Başlat menüsü ve arama",
         v3_shot_store: "Yenilenen ArchiveOS Store",
-        v3_note: "v3 hâlâ geliştiriliyor ve çıkış tarihi henüz belli değil. Görüntüler geliştirme sürümündendir, son sürümde değişebilir. Şu an indirebileceğiniz sürüm v2.0.3'tür.",
+        v3_note: "v3 hâlâ geliştiriliyor ve çıkış tarihi henüz belli değil. Görüntüler geliştirme sürümündendir, son sürümde değişebilir. Şu an indirebileceğiniz sürüm v2.1.0'dır.",
         v3_follow: "Haberleri Instagram'dan takip edin",
         mobile_card_title: "ArchiveOS şimdi telefonda da deneniyor",
         mobile_card_text: "Android ve ArchiveOS aynı telefonda yan yana çalışıyor. Android uygulamaları pencere olarak açılıyor, telefon tek dokunuşla masaüstüne dönüşüyor.",
@@ -92,9 +100,10 @@ const translations = {
         resource_desc: "Düşük donanımlı bilgisayarlarda mümkün olduğunca akıcı bir deneyim sunmayı hedefler.",
         modern_hw: "Modern Donanım",
         modern_hw_desc: "Yeni nesil bilgisayarların donanımlarından yararlanabilecek şekilde tasarlanmıştır.",
+        dl_warning: "ArchiveOS geliştirme aşamasındadır, hatalar olabilir. Kurmadan önce dosyalarınızı yedekleyin. Veri kayıplarından sorumlu değiliz.",
         req_title: "Sistem Gereksinimleri",
-        min_req: "Minimum",
-        rec_req: "Önerilen",
+        min_req: "En az (kurulum için yeterli)",
+        rec_req: "Önerilen (şart değil)",
         req_min_ram: "4 GB RAM",
         req_min_storage: "32 GB depolama",
         req_min_cpu: "Modern 64-bit işlemci",
@@ -142,6 +151,14 @@ const translations = {
         nav_news: "News",
         news_title: "The latest from ArchiveOS",
         news_intro: "New releases and highlights from the development of v3. The v3 changes are not in v2 versions.",
+        news_8_title: "The v2.1.0 ISO is ready to download",
+        news_8_text: "You can now install ArchiveOS already up to date. The new ISO includes:",
+        news_8_a: "ArchiveOS 2.1.0 and ArchiveOS Store with its new interface come preinstalled.",
+        news_8_b: "The Dango Loader installer was rewritten, with new steps for language, time zone map, keyboard, disk and user account.",
+        news_8_c: "It ships with KDE Plasma 6.6.7, Linux kernel 7.0.0-56, Mesa 26.2.4 graphics drivers and Firefox 162.",
+        news_8_d: "Fixed the ISO not starting on UEFI computers when written directly to a USB drive.",
+        news_8_e: "It is smaller than the previous ISO: 4.33 GB instead of 4.52 GB.",
+        news_8_how: "If ArchiveOS is already installed, you do not need to reinstall it. Just install the update.",
         news_7_title: "ArchiveOS 2.1.0 has been released",
         news_7_text: "ArchiveOS Store has a new interface and a v3 tab. Once v3 is released, you will upgrade from there and your files will stay in place. System updates that stopped halfway and Kubuntu wallpapers that kept coming back are also fixed.",
         news_7_how: "On v2.0.3, open ArchiveOS Store → Updates. On older versions, open Update Manager.",
@@ -181,7 +198,7 @@ const translations = {
         v3_restore_desc: "On Btrfs installations, a restore point is created before every system update. If something goes wrong, you can go back from Recovery.",
         v3_shot_menu: "Start menu and search",
         v3_shot_store: "The new ArchiveOS Store",
-        v3_note: "v3 is still in development and has no release date yet. The screenshots are from a development build and may change in the final release. The version you can download today is v2.0.3.",
+        v3_note: "v3 is still in development and has no release date yet. The screenshots are from a development build and may change in the final release. The version you can download today is v2.1.0.",
         v3_follow: "Follow the news on Instagram",
         mobile_card_title: "ArchiveOS is now being tested on a phone",
         mobile_card_text: "Android and ArchiveOS run side by side on the same phone. Android apps open as windows, and one tap turns the phone into a desktop.",
@@ -218,9 +235,10 @@ const translations = {
         resource_desc: "Designed to provide a smooth experience even on lower-end hardware.",
         modern_hw: "Modern Hardware",
         modern_hw_desc: "Designed to take advantage of modern computer hardware.",
+        dl_warning: "ArchiveOS is still in development and may contain bugs. Back up your files before installing. We are not responsible for any data loss.",
         req_title: "System Requirements",
-        min_req: "Minimum",
-        rec_req: "Recommended",
+        min_req: "Minimum (enough to install)",
+        rec_req: "Recommended (not required)",
         req_min_ram: "4 GB RAM",
         req_min_storage: "32 GB storage",
         req_min_cpu: "Modern 64-bit processor",
@@ -633,7 +651,7 @@ const faqData = {
       tr: [
         { q: "ArchiveOS kimler için?", a: "ArchiveOS özellikle Linux'a yeni başlayan kullanıcılar için tasarlanmıştır. Karmaşık yapılandırmalarla uğraşmadan Linux kullanmak isteyen kullanıcılar için sade ve erişilebilir bir deneyim sunmayı amaçlar." },
         { q: "ArchiveOS hangi masaüstünü kullanıyor?", a: "ArchiveOS, KDE Plasma masaüstü ortamını kullanır." },
-        { q: "v3 ne zaman çıkacak?", a: "Henüz bir tarih yok. v3 geliştiriliyor; kararlı olduğunda bu sitede ve Instagram'da duyuracağız. O zamana kadar v2.0.3'ü kullanabilirsiniz." },
+        { q: "v3 ne zaman çıkacak?", a: "Henüz bir tarih yok. v3 geliştiriliyor; kararlı olduğunda bu sitede ve Instagram'da duyuracağız. O zamana kadar v2.1.0'ı kullanabilirsiniz." },
         { q: "ArchiveOS'un telefon sürümü var mı?", a: "ArchiveOS Mobile deneysel bir proje ve henüz indirilemiyor. Şimdilik tek bir telefon modelinde çalışıyor. Ayrıntılar Mobile sayfasında." },
         { q: "ArchiveOS güncellemelerini nasıl alıyor?", a: "v2.0.3’te sistem ve uygulama güncellemeleri ArchiveOS Store → Güncellemeler bölümünden yönetilir. Update Manager artık Store’a entegredir. v2.0.1/v2.0.2 sorunları için Yardım sayfasına bakın." },
         { q: "ArchiveOS düşük sistemlerde çalışır mı?", a: "Evet, minimum 4 GB RAM ve ZRAM optimizasyonu ile düşük donanımlı bilgisayarlarda çalışabilecek şekilde optimize edilmiştir." },
@@ -646,7 +664,7 @@ const faqData = {
       en: [
         { q: "Who is ArchiveOS for?", a: "ArchiveOS is especially designed for users who are new to Linux. It aims to provide a simple and accessible experience for people who want to use Linux without dealing with complicated configuration." },
         { q: "Which desktop environment does ArchiveOS use?", a: "ArchiveOS uses the KDE Plasma desktop environment." },
-        { q: "When will v3 be released?", a: "There is no date yet. v3 is in development, and we will announce it here and on Instagram once it is stable. Until then you can use v2.0.3." },
+        { q: "When will v3 be released?", a: "There is no date yet. v3 is in development, and we will announce it here and on Instagram once it is stable. Until then you can use v2.1.0." },
         { q: "Is there a phone version of ArchiveOS?", a: "ArchiveOS Mobile is an experimental project and cannot be downloaded yet. For now it runs on a single phone model. See the Mobile page for details." },
         { q: "How does ArchiveOS receive updates?", a: "In v2.0.3, manage system and app updates in ArchiveOS Store → Updates. Update Manager is now integrated into Store. See Help for v2.0.1/v2.0.2 troubleshooting." },
         { q: "Can ArchiveOS run on low-end hardware?", a: "Yes. It is optimized for lower-end hardware and requires at least 4 GB of RAM, with ZRAM optimization enabled." },
