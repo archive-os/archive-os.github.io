@@ -66,15 +66,10 @@
     </div>
   </section>
 
-  <section id="pc" class="split">
-    <div><h2 data-mobile="pc_title"></h2><p data-mobile="pc_text"></p></div>
-    <figure class="card screenshot-card"><img src="assets/mobile/android-pencere.webp" width="980" height="864" alt="" loading="lazy"><figcaption data-mobile="pc_caption"></figcaption></figure>
-  </section>
-
-  <section id="status">
-    <div class="section-heading"><div><h2 data-mobile="status_title"></h2><p class="muted" data-mobile="status_intro"></p></div></div>
-    <div class="grid two"><article class="card recommended"><h3 data-mobile="works_title"></h3><ul class="status-list" data-mobile-list="works"></ul></article><article class="card"><h3 data-mobile="waiting_title"></h3><ul class="status-list waiting" data-mobile-list="waiting"></ul></article></div>
-  </section>
+  <section id="status" class="faq-section"><div><h2 data-mobile="status_title"></h2><p class="muted" data-mobile="status_intro"></p></div><div>
+    <details><summary data-mobile="works_title"></summary><ul class="status-list" data-mobile-list="works"></ul></details>
+    <details><summary data-mobile="waiting_title"></summary><ul class="status-list waiting" data-mobile-list="waiting"></ul></details>
+  </div></section>
 
   <section id="faq" class="faq-section"><div><h2 data-mobile="faq_title"></h2></div><div id="faqContainer" data-faq="mobile"></div></section>
 
@@ -82,7 +77,7 @@
 
   <noscript><p>Bu sayfa için JavaScript’i etkinleştirin. / Enable JavaScript to view this page.</p></noscript>
 </main>
-<footer class="container"><div class="footer-top"><div><a href="index.html" class="brand"><img src="assets/aos-menu.png" width="28" height="28" alt="">ArchiveOS</a><p class="muted" data-i18n="footer_tagline"></p></div><div class="footer-links"><a href="https://github.com/archive-os" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.instagram.com/archiveos_official/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="mailto:archiveosofficial@gmail.com">archiveosofficial@gmail.com ↗</a><a href="mailto:hakki@archive-os.org">hakki@archive-os.org ↗</a></div></div><nav class="footer-nav" aria-label="Footer"><a href="index.html" data-i18n="nav_home">Ana Sayfa</a><a href="v3.html" data-i18n="nav_v3">v3</a><a href="mobile.html">Mobile</a><a href="news.html" data-i18n="nav_news">Haberler</a><a href="help.html" data-i18n="nav_help">Yardım</a><a href="download.html" data-i18n="nav_download">İndir</a></nav><div class="footer-bottom"><span>© 2026 ArchiveOS</span><span>Linux · GPLv3</span></div></footer>
+<footer class="container"><div class="footer-top"><div><a href="index.html" class="brand"><img src="assets/aos-menu.png" width="28" height="28" alt="">ArchiveOS</a><p class="muted" data-i18n="footer_tagline"></p></div><div class="footer-links"><a href="https://github.com/archive-os" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.instagram.com/archiveos_official/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="mailto:archiveosofficial@gmail.com">archiveosofficial@gmail.com ↗</a><a href="mailto:hakki@archive-os.org">hakki@archive-os.org ↗</a></div></div><div class="footer-bottom"><span>© 2026 ArchiveOS</span><span>Linux · GPLv3</span></div></footer>
 <dialog id="demoModal" class="demo-modal demo-phone" aria-labelledby="demoTitle"><div class="dialog-heading"><div><h2 id="demoTitle">ArchiveOS Mobile</h2><p data-i18n="demo_note"></p></div><button class="small-control close-dialog" data-i18n="close_btn">Kapat</button></div><video id="demoVideo" controls preload="none" playsinline poster="assets/mobile/demo/demo.jpg" width="720" height="1280"><source src="assets/mobile/demo/demo.mp4" type="video/mp4"></video></dialog>
 </body>
 </html>

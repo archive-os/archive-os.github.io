@@ -149,3 +149,8 @@ details[open] p{animation:enter .25s ease-out}
 .download-warning{max-width:680px;margin:24px 0 0;padding:12px 16px;border-left:3px solid var(--blue);background:var(--surface);border-radius:0 10px 10px 0}
 #usage-count{margin-top:20px}
 .news-points{margin:12px 0 0;padding-left:20px;max-width:720px}.news-points li{margin-top:6px}
+
+.download-page .page-heading .text-link{display:inline-block;margin-top:18px}.download-page .page-heading .muted{max-width:680px;font-size:13px;margin-top:18px}.download-more{max-width:820px;margin-bottom:56px}.download-more .release-value{margin:0 0 12px}.download-more .requirements{padding-bottom:20px}
+:is(.rows,.download-more,.news-older) details{border-bottom:1px solid var(--border);padding:18px 0}:is(.rows,.download-more,.news-older) details:first-child{border-top:1px solid var(--border)}:is(.rows,.download-more,.news-older) details p,:is(.rows,.download-more,.news-older) details ol{font-size:13px;padding-top:14px;max-width:760px}:is(.rows,.download-more,.news-older) details>.release-value{padding-top:14px}.download-more .requirements{margin-top:18px}
+.news-older{margin-top:12px}.news-older summary>.news-meta{margin-inline-start:auto;font-size:12px;font-weight:400}.news-older .news-video{max-width:240px;margin:18px 0 0}.news-older .text-link{display:inline-block;margin-top:12px}
+#status details .status-list{margin:14px 0 0}
